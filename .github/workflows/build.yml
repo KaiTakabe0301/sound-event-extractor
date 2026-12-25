@@ -22,12 +22,7 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
       - name: Build desktop app
-        run: >
-          uv run pyinstaller --noconfirm --clean --windowed
-          --name SoundEventExtractor --specpath build
-          --collect-all tensorflow --collect-all tensorflow_hub
-          --collect-all tf_keras --collect-all imageio_ffmpeg
-          packaging/entry_gui.py
+        run: uv run python packaging/build_app.py
       # zip on each runner: upload/download-artifact strips POSIX permissions,
       # which would break the macOS app; ditto preserves them inside the zip
       - name: Archive app (macOS)

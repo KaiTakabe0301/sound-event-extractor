@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import sys
 import threading
+from pathlib import Path
 
 import numpy as np
 from PySide6.QtCore import QObject, QTimer, QUrl, Signal
-from PySide6.QtGui import QBrush, QColor
+from PySide6.QtGui import QBrush, QColor, QIcon
 from PySide6.QtMultimedia import QAudioOutput, QMediaPlayer
 from PySide6.QtMultimediaWidgets import QVideoWidget
 from PySide6.QtWidgets import (
@@ -634,6 +635,7 @@ def _run_smoke_test(app: QApplication) -> int:
 def main() -> None:
     smoke = "--smoke-test" in sys.argv
     app = QApplication([a for a in sys.argv if a != "--smoke-test"])
+    app.setWindowIcon(QIcon(str(Path(__file__).with_name("app.png"))))
     window = MainWindow()
     window.show()
     if smoke:
